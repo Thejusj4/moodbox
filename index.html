@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodBox for My Love</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap');
+        
+        :root {
+            --pink: #ffb6c1;
+            --light-pink: #ffecef;
+            --dark-pink: #d87093;
+            --white: #fff9fa;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--light-pink);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            position: relative;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--dark-pink);
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .heart {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: var(--pink);
+            transform: rotate(45deg);
+            animation: float 4s ease-in-out infinite;
+            opacity: 0.7;
+        }
+        
+        .heart:before, .heart:after {
+            content: '';
+            width: 30px;
+            height: 30px;
+            background-color: var(--pink);
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .heart:before {
+            top: -15px;
+            left: 0;
+        }
+        
+        .heart:after {
+            top: 0;
+            left: -15px;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: rotate(45deg) translateY(0); }
+            50% { transform: rotate(45deg) translateY(-20px); }
+        }
+        
+        .section {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section-title {
+            font-family: 'Dancing Script', cursive;
+            color: var(--dark-pink);
+            font-size: 2rem;
+            margin-top: 0;
+            border-bottom: 2px dashed var(--pink);
+            padding-bottom: 10px;
+        }
+        
+        .love-note {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            text-align: justify;
+        }
+        
+        .playlist-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        
+        .playlist-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+        }
+        
+        .voice-note {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .voice-note button {
+            background-color: var(--pink);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .voice-note button:hover {
+            background-color: var(--dark-pink);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .gif-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .gif-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .gif-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .gif-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .quote-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .quote {
+            font-style: italic;
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 15px 0;
+            padding: 20px;
+            background-color: var(--light-pink);
+            border-radius: 10px;
+            width: 80%;
+            position: relative;
+        }
+        
+        .quote:before, .quote:after {
+            content: '"';
+            font-size: 3rem;
+            color: var(--pink);
+            opacity: 0.3;
+            position: absolute;
+        }
+        
+        .quote:before {
+            top: -10px;
+            left: 10px;
+        }
+        
+        .quote:after {
+            bottom: -40px;
+            right: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--dark-pink);
+            font-size: 0.9rem;
+        }
+        
+        /* Floating hearts animation */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .gif-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .quote {
+                width: 100%;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="hearts-container"></div>
+    
+    <div class="container">
+        <header>
+            <h1>For My Beautiful Girl</h1>
+            <p>A little MoodBox to brighten your day</p>
+        </header>
+        
+        <section class="section">
+            <h2 class="section-title">A Cute Note for you !!</h2>
+            <div class="love-note">
+                <p>My Cutie pie,</p>
+                <p>Every moment with you feels like a beautiful dream I never want to wake up from. Your smile brightens my darkest days, and your affection gives me strength I never knew I had.</p>
+                <p>I want you to know how incredibly special you are to me. Your kindness, your intelligence, your beautiful soul - these are just a few of the countless reasons I fall more for you each day.</p>
+                <p>When you're feeling down, remember that I like you beyond measure. When you doubt yourself, remember how amazing you truly are. And when you need comfort, know that I'm always here for you, in heart and spirit.</p>
+                <p>Forever yours,</p>
+                <p>Thejus, your exclusive vaaynoki only for you.</p>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">A comfort Playlist</h2>
+            <p>Play this, Have a cup of coffee and I hope it brings you smile and joy. Koode kurach think about me as well !!</p>
+            <div class="playlist-container">
+                <!-- Replace with your actual playlist embed code -->
+                <iframe src="https://www.youtube.com/embed/8O-1qB-fxjc?si=XjhyUvkb48XlDgkF" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">A Voice Message</h2>
+            <p>Click below to hear a special message from me:</p>
+            <div class="voice-note">
+                <!-- Replace with your actual audio file -->
+                <button onclick="playAudio()">Play My Message</button>
+                <audio id="voice-message" src="your-voice-note.mp3"></audio>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">Comfort GIFs</h2>
+            <p>Some cute and comforting images to make you smile:</p>
+            <div class="gif-grid">
+                <!-- Replace with your preferred comforting GIFs -->
+                <div class="gif-item">
+                    <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExa2Rqejk4MnAzcWNibWI1dGN6c2l1enB2bzc5ZWxsbDBweXlpeGM2OSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/kOOkvJUeqgZRbThTz1/giphy.gif" alt="Cute puppy">
+                </div>
+                <div class="gif-item">
+                    <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExY2xhdWc4ZW4weHh3enp3cTZkamJmejdiMGRnejhkZ3hoamJvOHBhdyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/eKI5xR5DODFPW/giphy.gif" alt="Kitten hugging">
+                </div>
+                <div class="gif-item">
+                    <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3NGJpcGdleTJxYmEyemIzYm53YThkb2NlOGVmdXF1aWZvbmJrM3Z0byZlcD12MV9naWZzX3NlYXJjaCZjdD1n/xT9KViFOXyVVl3tjlS/giphy.gif" alt="Bunny eating strawberry">
+                </div>
+                <div class="gif-item">
+                    <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExcnFwZTJvY2IyOWs5b3JtN2IyYTVzdm9jMWdlbDBtaTRkcDkxd3U3MyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/jTq42jsQ3TBVvwvlH8/giphy.gif" alt="Panda sneezing">
+                </div>
+                <div class="gif-item">
+                    <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3FxaWF1cG1iY21xZGZ6ZXlyYmx2OXVhdWE3b3pia3pya3A0dGNmMSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/43OKja0fROZxpFoQeg/giphy.gif" alt="Baby otters holding hands">
+                </div>
+                <div class="gif-item">
+                    <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2p2b2N0cTc3b2g5MnZtY2drMzA4bzljaWVwdTltemM2amF1aWZsMiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/KztT2c4u8mYYUiMKdJ/giphy.gif" alt="Cat and dog cuddling">
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">Uplifting Quotes</h2>
+            <div class="quote-container">
+                <div class="quote">
+                    "You are enough just as you are. Each emotion you feel, everything in your life, everything you do or do not do... where you are and who you are right now is enough."
+                </div>
+                <div class="quote">
+                    "You're allowed to scream, you're allowed to cry, but do not give up."
+                </div>
+                <div class="quote">
+                    "The same boiling water that softens the potato hardens the egg. It's about what you're made of, not the circumstances."
+                </div>
+                <div class="quote">
+                    "You is kind. You is smart. You is important." — The Help
+                </div>
+                <div class="quote">
+                    "She remembered who she was and the game changed." — Lalah Deliah
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            Made with love for the most amazing woman in my life ❤️
+        </footer>
+    </div>
+
+    <script>
+        // Play voice message
+        function playAudio() {
+            const audio = document.getElementById('voice-message');
+            audio.play();
+        }
+        
+        // Create floating hearts
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const colors = ['#ffb6c1', '#ffc0cb', '#ffd1dc', '#ffdfe5'];
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                // Random properties
+                const size = Math.random() * 20 + 10;
+                const posX = Math.random() * window.innerWidth;
+                const posY = Math.random() * window.innerHeight;
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 3 + 4;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Apply styles
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                heart.style.left = `${posX}px`;
+                heart.style.top = `${posY}px`;
+                heart.style.animationDelay = `${delay}s`;
+                heart.style.animationDuration = `${duration}s`;
+                heart.style.backgroundColor = color;
+                
+                // Before and after pseudo-elements color
+                heart.style.setProperty('--pink', color);
+                
+                container.appendChild(heart);
+            }
+        }
+        
+        // Initialize
+        window.onload = function() {
+            createHearts();
+        };
+    </script>
+</body>
+</html>
